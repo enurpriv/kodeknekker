@@ -12,8 +12,11 @@ Innstillinger: antall farger (4–8), antall plasser (3–6), antall forsøk, og
 | Fil | Hva den er |
 | --- | --- |
 | `index.html` | Hele spillet |
+| `manifest.json` | Navn, farge og ikon når spillet installeres som app |
+| `sw.js` | Gjør at spillet kan installeres og spilles uten internett |
+| `icon-192.png`, `icon-512.png` | App-ikonet |
 
 ## Status
-Første versjon, ferdig og spillbar.
+Første versjon, ferdig og spillbar. Kan installeres som app på mobilen.
 
 Del av Runes programsamling – se startsiden https://enurpriv.github.io
