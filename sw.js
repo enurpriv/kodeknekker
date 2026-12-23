@@ -1,6 +1,6 @@
 // Tjenestearbeider: gjør at spillet kan installeres som app og spilles uten internett.
 // Den henter alltid nyeste versjon fra nettet, og bruker en lagret kopi hvis nettet mangler.
-const LAGER = "kodeknekker-v1";
+const LAGER = "kodeknekker-v2";
 const FILER = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(LAGER).then(c => c.addAll(FILER)));
