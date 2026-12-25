@@ -1,6 +1,7 @@
 # Kodeknekker
 
-**Adresse:** https://enurpriv.github.io/kodeknekker/
+**Adresse:** https://enurpriv.github.io/kodeknekker/  
+**Delekopi (uten GitHub):** https://kodeknekker.enurr.workers.dev, oppdateres av seg selv ved hver fletting
 
 ## Hva programmet gjør
 Et kodeknekkerspill i nettleseren. Datamaskinen lager en hemmelig fargekode, og du skal gjette den.
