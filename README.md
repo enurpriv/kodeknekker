@@ -21,6 +21,8 @@ Innstillinger: antall farger (4–8), antall plasser (3–6), antall forsøk, og
 | `icon-192.png`, `icon-512.png` | App-ikonet |
 
 ## Status
+**Versjon 1.0** (står nederst i hjelpevinduet under «?»). Tallet økes ved hver endring som legges ut.
+
 Ferdig og spillbar. Kan installeres som app på mobilen. Desember 2026: feiringer, reaksjonsfjes, hjelpevindu og statistikk lagt til.
 
 Del av Runes programsamling – se startsiden https://enurpriv.github.io
