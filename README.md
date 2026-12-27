@@ -21,8 +21,13 @@ Innstillinger: antall farger (4–8), antall plasser (3–6), antall forsøk, og
 | `sw.js` | Gjør at spillet kan installeres og spilles uten internett |
 | `icon-192.png`, `icon-512.png` | App-ikonet |
 
+## Besøkstelling
+Bare delekopien teller besøk, med Cloudflare Web Analytics (sidevisninger, land og type enhet, ikke hvem).
+Jobben `.github/workflows/del-cloudflare.yml` setter inn kodelinjen og en linje i hjelpen der `index.html` har merkene `telling-hjelp` og `telling-kode`.
+Adressen på GitHub teller ingenting. Tom `TELLEKODE` i jobben slår tellingen av.
+
 ## Status
-**Versjon 1.0** (står nederst i hjelpevinduet under «?»). Tallet økes ved hver endring som legges ut.
+**Versjon 1.1** (står nederst i hjelpevinduet under «?»). Tallet økes ved hver endring som legges ut.
 
 Ferdig og spillbar. Kan installeres som app på mobilen. Desember 2026: feiringer, reaksjonsfjes, hjelpevindu og statistikk lagt til.
 
