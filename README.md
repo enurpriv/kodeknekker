@@ -9,7 +9,8 @@ Etter hvert forsøk får du små svar-pinner som forteller hvor mange farger som
 
 Svar-pinner: hvit = riktig farge på riktig plass, svart med lys ring = riktig farge på feil plass.
 Etter hvert forsøk spretter et fjes fram (tommel opp eller ned). Seier feires med fyrverkeri, konfetti, ballonger eller stjerneregn, og tap gir et trist fjes.
-Spørsmålstegnet øverst til høyre åpner hjelp, tips, historien bak spillet og din egen statistikk.
+Spørsmålstegnet øverst til høyre åpner hjelp, tips, historien bak spillet, din egen statistikk og personvern.
+«💬 Gi tilbakemelding» nederst i samme vindu sender feil, forslag, ros eller annet (e-post er frivillig) til en egen mottaker, som lager en sak i et privat repo.
 
 Innstillinger: antall farger (4–8), antall plasser (3–6), antall forsøk, og om samme farge kan brukes flere ganger.
 
@@ -23,12 +24,12 @@ Innstillinger: antall farger (4–8), antall plasser (3–6), antall forsøk, og
 
 ## Besøkstelling
 Bare delekopien teller besøk, med Cloudflare Web Analytics (sidevisninger, land og type enhet, ikke hvem).
-Jobben `.github/workflows/del-cloudflare.yml` setter inn kodelinjen og en linje i hjelpen der `index.html` har merkene `telling-hjelp` og `telling-kode`.
+Jobben `.github/workflows/del-cloudflare.yml` setter inn kodelinjen og et avsnitt under «Personvern» i hjelpen der `index.html` har merkene `telling-hjelp` og `telling-kode`.
 Adressen på GitHub teller ingenting. Tom `TELLEKODE` i jobben slår tellingen av.
 
 ## Status
-**Versjon 1.1** (står nederst i hjelpevinduet under «?»). Tallet økes ved hver endring som legges ut.
+**Versjon 1.2** (står nederst i hjelpevinduet under «?»). Tallet økes ved hver endring som legges ut.
 
-Ferdig og spillbar. Kan installeres som app på mobilen. Desember 2026: feiringer, reaksjonsfjes, hjelpevindu og statistikk lagt til.
+Ferdig og spillbar. Kan installeres som app på mobilen. Desember 2026: feiringer, reaksjonsfjes, hjelpevindu og statistikk lagt til. Versjon 1.2 (27.12.2026): knapp for tilbakemelding og hjelpefane «Personvern».
 
 Del av Runes programsamling – se startsiden https://enurpriv.github.io

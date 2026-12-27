@@ -103,6 +103,31 @@ dialog::backdrop{background:rgba(10,20,15,.6)}
 .stats b{display:block;font:600 28px/1.1 Fredoka,sans-serif}
 .sig{margin:0;padding:10px 18px 16px;border-top:1px solid color-mix(in srgb,var(--soft) 35%,transparent);text-align:right;font:600 15px Fredoka,sans-serif;color:var(--soft);letter-spacing:.02em}
 .stats span{font-size:14px;color:var(--soft)}
+/* Bare innholdet i vinduene ruller, så knappene nederst alltid er synlige */
+dialog[open]{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh;overflow:hidden}
+dialog[open]>*{flex:none}
+dialog[open]>.tp,dialog[open]>.tbinn{flex:0 1 auto;max-height:none;overflow-y:auto}
+dialog [hidden]{display:none}
+#tbKnapp{margin:8px 18px 12px;min-height:48px;border:0;border-radius:14px;background:#1f7a4a;color:#fff;font:600 17px Fredoka,sans-serif;cursor:pointer}
+/* Tilbakemelding */
+.tbinn{padding:4px 18px}
+.tbinn p{margin:6px 0 8px}
+.tbinn .liten{font-size:14px;color:var(--soft)}
+.tbinn .tbepost{margin:2px 0 4px;color:var(--ink)}
+.tbtyper{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+.tbtyper label{border:2px solid color-mix(in srgb,var(--soft) 45%,transparent);border-radius:20px;padding:6px 12px;cursor:pointer;display:flex;gap:6px;align-items:center}
+.tbtyper label:has(input:checked){background:#ffd23f;border-color:#ffd23f;color:#3a2a00;font-weight:700}
+.tbtyper input{margin:0}
+#tbTekst,#tbEpost{display:block;width:100%;font:inherit;font-size:16px;padding:10px;margin-top:4px;border-radius:12px;border:1px solid color-mix(in srgb,var(--soft) 45%,transparent);background:var(--bg);color:var(--ink)}
+#tbTekst{min-height:90px;resize:vertical}
+.tbfelle{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#tbStatus{min-height:1.4em}
+#tbStatus.feil{color:light-dark(#b3261e,#ff9b8f);font-weight:600}
+.tbtakk{text-align:center;padding:14px 0 6px}
+.tbtakk .stor{font-size:2.6rem;margin:0}
+.tbtakk h3{font:600 21px Fredoka,sans-serif;margin:6px 0}
+.tbvalg{display:flex;gap:10px;padding:8px 18px 16px}
+.tbvalg .btn{flex:1;min-height:48px}
 @media(prefers-reduced-motion:reduce){.peg.new,.react.show,.big .card,.shake,.secret .peg.flip{animation:none}.react.show{opacity:1}}
 @media(max-width:400px){.pal button{width:42px;height:42px}.pin{width:10px;height:10px}}
 </style>
@@ -149,6 +174,7 @@ dialog::backdrop{background:rgba(10,20,15,.6)}
 <button role="tab" data-t="tips">Tips</button>
 <button role="tab" data-t="hist">Historien</button>
 <button role="tab" data-t="stat">Din statistikk</button>
+<button role="tab" data-t="personvern">Personvern</button>
 </div>
 <div class="tp" data-p="spill">
 <h3>Gjett koden</h3>
@@ -191,8 +217,52 @@ dialog::backdrop{background:rgba(10,20,15,.6)}
 <p id="statNote" style="color:var(--soft);font-size:14px"></p>
 <button class="btn" id="statReset">Nullstill statistikken</button>
 </div>
+<div class="tp" data-p="personvern" hidden>
+<p><b>Vi henter ikke inn opplysninger som kan knyttes til deg som person.</b> Eneste unntak er det du selv velger å skrive i en tilbakemelding.</p>
+<h3>Det som blir på din enhet</h3>
+<p>Statistikken din lagres bare i nettleseren din. Ingen andre ser det.</p>
 <!-- telling-hjelp -->
-<p class="sig">Et Enur-spill · versjon 1.1</p>
+<h3>Hvis du sender en tilbakemelding</h3>
+<p>Da får vi det du skriver, sammen med programnavn, versjon, nettlesertype og land. Meldingene lagres hos en amerikansk nettjeneste.</p>
+<p><b>E-post er frivillig.</b> Tilbakemeldinger fungerer like fint uten. Skriv den bare hvis du vil åpne for et svar, men det er ikke sikkert du får det. Adressen knyttes kun til den ene tilbakemeldingen, og blir ikke samlet eller brukt på noen annen måte.</p>
+<h3>Skrifttyper fra Google</h3>
+<p>Bokstavene på siden hentes fra Google. Da får Google IP-adressen din, slik et nettsted alltid gjør når det sender noe til deg.</p>
+<h3>Slik er det i dag</h3>
+<p>Spillet har ingen reklame og ingen innlogging, og det bruker ikke informasjonskapsler (cookies). Hvis noe av dette endrer seg, står det her.</p>
+</div>
+<button id="tbKnapp" title="Meld fra om feil, forslag eller ros">💬 Gi tilbakemelding</button>
+<p class="sig" id="sig">Et Enur-spill · versjon 1.2</p>
+</dialog>
+
+<!-- Tilbakemelding -->
+<dialog id="tbVindu" aria-labelledby="tbTittel">
+    <div class="dh"><h2 id="tbTittel">Gi tilbakemelding</h2><button class="x" id="tbLukk" aria-label="Lukk">✕</button></div>
+    <div class="tbinn">
+    <div id="tbSkjema">
+      <p>Har du funnet en feil, har du et forslag, eller er det noe du liker? Skriv det her, så kommer det fram til den som har laget spillet.</p>
+      <div class="tbtyper" role="radiogroup" aria-label="Hva gjelder det?">
+        <label><input type="radio" name="tbType" value="feil"> 🐞 Feil</label>
+        <label><input type="radio" name="tbType" value="forslag" checked> 💡 Forslag</label>
+        <label><input type="radio" name="tbType" value="ros"> 👍 Ros</label>
+        <label><input type="radio" name="tbType" value="annet"> 💬 Annet</label>
+      </div>
+      <label for="tbTekst"><b>Din melding</b></label>
+      <textarea id="tbTekst" maxlength="4000" placeholder="Skriv så konkret du kan. Ved feil: hva gjorde du, og hva skjedde?"></textarea>
+      <p class="liten" id="tbTeller">0 av 4000 tegn</p>
+      <label for="tbEpost"><b>E-post</b> (frivillig, kan stå tomt)</label>
+      <p class="liten tbepost"><b>Tilbakemeldingen fungerer like fint uten e-post.</b> Skriv den bare hvis du vil åpne for et svar. Det er ikke sikkert du får svar.</p>
+      <input type="email" id="tbEpost" maxlength="120" placeholder="navn@eksempel.no" autocomplete="email">
+      <div class="tbfelle" aria-hidden="true"><label>Nettside <input type="text" id="tbFelle" tabindex="-1" autocomplete="off"></label></div>
+      <p class="liten">Med meldingen følger programnavn, versjon, nettlesertype og land. Ikke skriv passord eller andre personlige opplysninger. Les mer under «Personvern» i hjelpen.</p>
+      <p id="tbStatus" role="status"></p>
+    </div>
+    <div id="tbTakk" class="tbtakk" hidden>
+      <p class="stor">🙏</p>
+      <h3>Takk! Meldingen er sendt.</h3>
+      <p>Den blir lest. Skrev du e-post, kan det hende du får svar, men det er ikke sikkert.</p>
+    </div>
+    </div>
+    <div class="tbvalg"><button class="btn" id="tbAvbryt">Avbryt</button><button class="btn go" id="tbSend">Send</button></div>
 </dialog>
 
 <script>
@@ -345,6 +415,39 @@ function openHelp(){
 }
 function tab(t){for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.dataset.t===t);for(const p of document.querySelectorAll('.tp'))p.hidden=p.dataset.p!==t}
 
+/* ---------- Tilbakemelding ---------- */
+const TB_ADRESSE = "https://tilbakemelding.enurr.workers.dev/send";
+const VERSJON = $("sig").textContent.match(/\d+\.\d+/)[0];   // samme tall som i signaturen
+function aapneTilbake() {
+  $("tbSkjema").hidden = false; $("tbTakk").hidden = true; $("tbSend").hidden = false;
+  $("tbAvbryt").textContent = "Avbryt"; $("tbStatus").textContent = ""; $("tbStatus").className = "";
+  $("tbSend").disabled = false; $("tbVindu").showModal(); $("tbTekst").focus();
+}
+$("tbLukk").onclick = $("tbAvbryt").onclick = () => $("tbVindu").close();
+$("tbTekst").oninput = () => { $("tbTeller").textContent = $("tbTekst").value.length + " av 4000 tegn"; };
+$("tbSend").onclick = async () => {
+  const st = $("tbStatus"), tekst = $("tbTekst").value.trim(), epost = $("tbEpost").value.trim();
+  st.className = "feil";
+  if (tekst.length < 5) { st.textContent = "Skriv litt mer før du sender."; $("tbTekst").focus(); return; }
+  if (epost && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(epost)) { st.textContent = "E-postadressen ser ikke riktig ut. Rett den, eller la feltet stå tomt."; return; }
+  st.className = ""; st.textContent = "Sender …"; $("tbSend").disabled = true;
+  const type = (document.querySelector('input[name="tbType"]:checked') || {}).value || "annet";
+  try {
+    const svar = await fetch(TB_ADRESSE, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ program: "Kodeknekker", versjon: VERSJON, type, tekst, epost,
+                             nettleser: navigator.userAgent.slice(0, 200), nettside: $("tbFelle").value }) });
+    const d = await svar.json().catch(() => ({}));
+    if (!svar.ok || !d.ok) throw new Error(d.feil || "Meldingen kom ikke fram.");
+    $("tbTekst").value = ""; $("tbEpost").value = ""; $("tbTeller").textContent = "0 av 4000 tegn";
+    $("tbSkjema").hidden = true; $("tbTakk").hidden = false; $("tbSend").hidden = true; $("tbAvbryt").textContent = "Lukk";
+  } catch (e) {
+    st.className = "feil";
+    st.textContent = (e instanceof TypeError ? "Fikk ikke kontakt. Sjekk nettet og prøv igjen." : e.message) + " Teksten din er tatt vare på.";
+  } finally { $("tbSend").disabled = false; }
+};
+$("tbVindu").addEventListener("click", e => { if (e.target === $("tbVindu")) $("tbVindu").close(); });
+$("tbKnapp").addEventListener("click", () => { $("help").close(); aapneTilbake(); });
+
 /* ---------- Knapper og taster ---------- */
 $('pal').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)add(+b.dataset.c)});
 $('board').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b&&!over){cur[+b.dataset.i]=null;draw()}});
@@ -357,7 +460,7 @@ document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.cl
 $('statReset').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch{}showStats()});
 for(const id of['sc','sp','sg','sd'])$(id).addEventListener('change',start);
 addEventListener('resize',()=>{if(parts.length)size()});
-document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||$('help').open)return;if($('big').classList.contains('on')){if(e.key==='Enter'||e.key==='Escape')start();return}const n=+e.key;if(n>=1&&n<=nc)add(n-1);else if(e.key==='Enter')check();else if(e.key==='Backspace'){e.preventDefault();undo()}});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||$('help').open||$('tbVindu').open)return;if($('big').classList.contains('on')){if(e.key==='Enter'||e.key==='Escape')start();return}const n=+e.key;if(n>=1&&n<=nc)add(n-1);else if(e.key==='Enter')check();else if(e.key==='Backspace'){e.preventDefault();undo()}});
 start();
 }
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});  // gjør spillet installerbart
