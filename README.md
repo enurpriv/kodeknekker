@@ -21,6 +21,7 @@ Innstillinger: antall farger (4–8), antall plasser (3–6), antall forsøk, og
 | `manifest.json` | Navn, farge og ikon når spillet installeres som app |
 | `sw.js` | Gjør at spillet kan installeres og spilles uten internett |
 | `icon-192.png`, `icon-512.png` | App-ikonet |
+| `fredoka.woff2`, `nunito.woff2` | Skrifttypene Fredoka og Nunito, se `skrifttyper-lisens.txt` |
 
 ## Besøkstelling
 Bare delekopien teller besøk, med Cloudflare Web Analytics (sidevisninger, land og type enhet, ikke hvem).
@@ -28,8 +29,8 @@ Jobben `.github/workflows/del-cloudflare.yml` setter inn kodelinjen og et avsnit
 Adressen på GitHub teller ingenting. Tom `TELLEKODE` i jobben slår tellingen av.
 
 ## Status
-**Versjon 1.2** (står nederst i hjelpevinduet under «?»). Tallet økes ved hver endring som legges ut.
+**Versjon 1.3** (står nederst i hjelpevinduet under «?»). Tallet økes ved hver endring som legges ut.
 
-Ferdig og spillbar. Kan installeres som app på mobilen. Desember 2026: feiringer, reaksjonsfjes, hjelpevindu og statistikk lagt til. Versjon 1.2 (27.12.2026): knapp for tilbakemelding og hjelpefane «Personvern».
+Ferdig og spillbar. Kan installeres som app på mobilen. Desember 2026: feiringer, reaksjonsfjes, hjelpevindu og statistikk lagt til. Versjon 1.3 (28.12.2026): skrifttypene ligger nå sammen med spillet, så ingenting hentes fra Google. Versjon 1.2 (27.12.2026): knapp for tilbakemelding og hjelpefane «Personvern».
 
 Del av Runes programsamling – se startsiden https://enurpriv.github.io
