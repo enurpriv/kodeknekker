@@ -104,6 +104,7 @@ dialog::backdrop{background:rgba(10,20,15,.6)}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
 .stats div{background:var(--bg);border-radius:14px;padding:10px 12px}
 .stats b{display:block;font:600 28px/1.1 Fredoka,sans-serif}
+a.flere.flere{display:inline-block;margin:4px 0 8px;padding:12px 20px;border-radius:999px;background:#1f7a4c;color:#fff;font-weight:700;text-decoration:none}
 .sig{margin:0;padding:10px 18px 16px;border-top:1px solid color-mix(in srgb,var(--soft) 35%,transparent);text-align:right;font:600 15px Fredoka,sans-serif;color:var(--soft);letter-spacing:.02em}
 .stats span{font-size:14px;color:var(--soft)}
 /* Bare innholdet i vinduene ruller, så knappene nederst alltid er synlige */
@@ -184,6 +185,7 @@ dialog [hidden]{display:none}
 <button role="tab" data-t="hist">Historien</button>
 <button role="tab" data-t="stat">Din statistikk</button>
 <button role="tab" data-t="personvern">Personvern</button>
+<button role="tab" data-t="bak">Hvem står bak?</button>
 </div>
 <div class="tp" data-p="spill">
 <h3>Gjett koden</h3>
@@ -238,11 +240,16 @@ dialog [hidden]{display:none}
 <p>Da får vi vite at spillet har fått én tommel opp til, og ingenting om hvem som ga den. Antallet lagres hos Cloudflare og kan vises på Enurs verksted. Nettleseren din husker at du har trykket. Trykk en gang til for å ta tommelen tilbake.</p>
 <h3>Slik er det i dag</h3>
 <p>Spillet har ingen reklame og ingen innlogging, og det bruker ikke informasjonskapsler (cookies). Hvis noe av dette endrer seg, står det her.</p>
+</div>
+<div class="tp" data-p="bak" hidden>
 <h3>Hvem har laget dette?</h3>
 <p>Dette er et hobbyprosjekt. Ideene er mine, og jeg bestemmer hvordan alt skal virke. Claude, en KI-assistent, tegner og skriver koden etter mine beskrivelser. Ingen programmer regnes som ferdige før jeg har prøvd dem og godkjent at de er blitt slik jeg vil ha dem.</p>
+<h3>Liker du dette spillet?</h3>
+<p>Da finner du kanskje flere du liker i Enurs verksted. Alt er gratis, og ingenting må installeres.</p>
+<p><a class="flere" href="https://verksted.enurr.workers.dev/" target="_blank" rel="noopener">Se flere programmer</a></p>
 </div>
 <div class="tomrad"><button id="tbKnapp" title="Meld fra om feil, forslag eller ros">💬 Gi tilbakemelding</button><button id="tommel" aria-pressed="false" aria-label="Tommel opp for Kodeknekker" title="Liker du spillet? Gi en tommel opp">👍</button><p id="tommelSvar" role="status"></p></div>
-<p class="sig" id="sig">Et Enur-spill · versjon 1.5</p>
+<p class="sig" id="sig">Et Enur-spill · versjon 1.6</p>
 </dialog>
 
 <!-- Tilbakemelding -->
