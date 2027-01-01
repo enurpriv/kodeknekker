@@ -184,6 +184,7 @@ dialog [hidden]{display:none}
 <button role="tab" data-t="tips">Tips</button>
 <button role="tab" data-t="hist">Historien</button>
 <button role="tab" data-t="stat">Din statistikk</button>
+<button role="tab" data-t="tv">Vis på TV</button>
 <button role="tab" data-t="personvern">Personvern</button>
 <button role="tab" data-t="bak">Hvem står bak?</button>
 </div>
@@ -228,6 +229,15 @@ dialog [hidden]{display:none}
 <p id="statNote" style="color:var(--soft);font-size:14px"></p>
 <button class="btn" id="statReset">Nullstill statistikken</button>
 </div>
+<div class="tp" data-p="tv" hidden>
+<p>Fra telefon og nettbrett kan skjermen vises på TV-en. TV-en og telefonen må være på samme nett.</p>
+<ul>
+<li><b>Samsung-telefon:</b> Åpne spillet, sveip ned fra toppen og trykk på «Smart View». Velg TV-en, og velg å vise hele skjermen. Er noe av bildet borte på TV-en, sett sideforholdet i Smart View tilbake til det vanlige.</li>
+<li><b>Andre Android-telefoner:</b> Sveip ned og se etter «Cast» eller «Skjermcasting».</li>
+<li><b>iPhone og iPad:</b> Åpne Kontrollsenter og trykk på «Skjermspeiling». Det krever en TV med AirPlay eller en Apple TV.</li>
+</ul>
+<p>TV-en viser det samme som telefonen. Det virker både i nettleseren og i appen.</p>
+</div>
 <div class="tp" data-p="personvern" hidden>
 <p><b>Vi henter ikke inn opplysninger som kan knyttes til deg som person.</b> Eneste unntak er det du selv velger å skrive i en tilbakemelding.</p>
 <h3>Det som blir på din enhet</h3>
@@ -249,7 +259,7 @@ dialog [hidden]{display:none}
 <p><a class="flere" href="https://verksted.enurr.workers.dev/" target="_blank" rel="noopener">Se flere programmer</a></p>
 </div>
 <div class="tomrad"><button id="tbKnapp" title="Meld fra om feil, forslag eller ros">💬 Gi tilbakemelding</button><button id="tommel" aria-pressed="false" aria-label="Tommel opp for Kodeknekker" title="Liker du spillet? Gi en tommel opp">👍</button><p id="tommelSvar" role="status"></p></div>
-<p class="sig" id="sig">Et Enur-spill · versjon 1.6</p>
+<p class="sig" id="sig">Et Enur-spill · versjon 1.7</p>
 </dialog>
 
 <!-- Tilbakemelding -->
