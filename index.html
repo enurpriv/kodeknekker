@@ -94,12 +94,13 @@ dialog::backdrop{background:rgba(10,20,15,.6)}
 .dh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 0}
 .dh h2{font:600 28px/1.1 Fredoka,sans-serif;margin:0}
 .x{width:44px;height:44px;border-radius:50%;border:2px solid var(--soft);background:transparent;color:var(--ink);font:600 22px Fredoka;cursor:pointer;flex:none}
-.tabs{display:flex;gap:6px;padding:12px 18px 0;overflow-x:auto}
+#help{max-width:min(94vw,740px)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:12px 18px 0}
 .tabs button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:2px solid var(--soft);background:transparent;color:var(--ink);font:700 15px Nunito;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--felt);border-color:var(--felt);color:#fff}
 .tp{padding:6px 18px 20px;max-height:min(62vh,560px);overflow-y:auto}
 .tp h3{font:600 19px Fredoka,sans-serif;margin:16px 0 4px}
-.tp p,.tp li{margin:0 0 8px}
+.tp p,.tp li{margin:0 0 8px;max-width:68ch}
 .tp ul{padding-left:20px;margin:0 0 8px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
 .stats div{background:var(--bg);border-radius:14px;padding:10px 12px}
@@ -112,6 +113,9 @@ dialog[open]{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh
 dialog[open]>*{flex:none}
 dialog[open]>.tp,dialog[open]>.tbinn{flex:0 1 auto;max-height:none;overflow-y:auto}
 dialog [hidden]{display:none}
+@media(max-width:480px){.tabs{gap:5px;padding-left:14px;padding-right:14px}.tabs button{padding-left:10px;padding-right:10px}}
+/* Lav skjerm, som en mobil på siden: hele vinduet ruller, så det blir plass til teksten */
+@media(max-height:500px){#help[open]{overflow-y:auto}#help[open]>.tp{flex:none;max-height:none}}
 #tbKnapp{margin:8px 18px 12px;min-height:48px;border:0;border-radius:14px;background:#1f7a4a;color:#fff;font:600 17px Fredoka,sans-serif;cursor:pointer}
 /* Tilbakemelding */
 .tbinn{padding:4px 18px}
@@ -259,7 +263,7 @@ dialog [hidden]{display:none}
 <p><a class="flere" href="https://verksted.enurr.workers.dev/" target="_blank" rel="noopener">Se flere programmer</a></p>
 </div>
 <div class="tomrad"><button id="tbKnapp" title="Meld fra om feil, forslag eller ros">💬 Gi tilbakemelding</button><button id="tommel" aria-pressed="false" aria-label="Tommel opp for Kodeknekker" title="Liker du spillet? Gi en tommel opp">👍</button><p id="tommelSvar" role="status"></p></div>
-<p class="sig" id="sig">Et Enur-spill · versjon 1.7</p>
+<p class="sig" id="sig">Et Enur-spill · versjon 1.8</p>
 </dialog>
 
 <!-- Tilbakemelding -->

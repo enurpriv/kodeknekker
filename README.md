@@ -29,6 +29,8 @@ Jobben `.github/workflows/del-cloudflare.yml` setter inn kodelinjen og et avsnit
 Adressen på GitHub teller ingenting. Tom `TELLEKODE` i jobben slår tellingen av.
 
 ## Status
+Versjon 1.8 (2.1.2027): hjelpevinduet er bredere på PC, og fanene går over flere linjer, så alle er synlige på både PC og mobil.
+
 Versjon 1.7 (1.1.2027): ny hjelpefane «Vis på TV», som forklarer hvordan skjermen vises på TV fra telefon og nettbrett.
 
 Versjon 1.6 (30.12.2026): ny hjelpefane «Hvem står bak?», med lenke til Enurs verksted.
@@ -37,7 +39,7 @@ Versjon 1.5 (30.12.2026): «Hvem har laget dette?» nederst i hjelpefanen «Pers
 
 Versjon 1.4 (29.12.2026): 👍 tommel opp ved siden av tilbakemeldingsknappen under «?». Bare programnavnet sendes, og nettleseren husker at den er gitt.
 
-**Versjon 1.7** (står nederst i hjelpevinduet under «?»). Tallet økes ved hver endring som legges ut.
+**Versjon 1.8** (står nederst i hjelpevinduet under «?»). Tallet økes ved hver endring som legges ut.
 
 Ferdig og spillbar. Kan installeres som app på mobilen. Desember 2026: feiringer, reaksjonsfjes, hjelpevindu og statistikk lagt til. Versjon 1.3 (28.12.2026): skrifttypene ligger nå sammen med spillet, så ingenting hentes fra Google. Versjon 1.2 (27.12.2026): knapp for tilbakemelding og hjelpefane «Personvern».
 
