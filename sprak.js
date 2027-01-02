@@ -183,6 +183,7 @@ const SV = {
   "Liker du dette spillet?": "Gillar du det här spelet?",
   "Da finner du kanskje flere du liker i Enurs verksted. Alt er gratis, og ingenting må installeres.": "Då hittar du kanske fler som du gillar i Enurs verkstad. Allt är gratis, och inget behöver installeras.",
   "Se flere programmer": "Se fler program",
+  "🧰 Flere programmer i Enurs verksted": "🧰 Fler program i Enurs verkstad",
   "Et Enur-spill · versjon {0}": "Ett Enur-spel · version {0}",
   "Meld fra om feil, forslag eller ros": "Berätta om fel, förslag eller beröm",
   "💬 Gi tilbakemelding": "💬 Ge återkoppling",

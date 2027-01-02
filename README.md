@@ -33,6 +33,8 @@ Jobben `.github/workflows/del-cloudflare.yml` setter inn kodelinjen og et avsnit
 Adressen på GitHub teller ingenting. Tom `TELLEKODE` i jobben slår tellingen av.
 
 ## Status
+Versjon 2.1 (2.1.2027): lysegrønn knapp «Flere programmer i Enurs verksted» nederst under «?», synlig på alle faner.
+
 Versjon 2.0 (2.1.2027): hele spillet på norsk og svensk. Flaggene øverst bytter språk, også midt i et spill, og valget huskes.
 
 Versjon 1.8 (2.1.2027): hjelpevinduet er bredere på PC, og fanene går over flere linjer, så alle er synlige på både PC og mobil.
